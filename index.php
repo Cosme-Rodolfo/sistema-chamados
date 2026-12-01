@@ -26,6 +26,7 @@ $chamados = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <th>Status</th>
                 <th>Prioridade</th>
                 <th>Solicitante</th>
+                <th>Ações</th>
             </tr>
         </thead> 
         <tbody>
@@ -36,6 +37,8 @@ $chamados = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <td><?= $chamado['status'] ?></td>
                     <td><?= $chamado['prioridade'] ?></td>
                     <td><?= htmlspecialchars($chamado['usuario_nome']) ?></td>
+                    <td>
+                        <a href="editar_chamado.php?id=<?= $chamado['id'] ?>">Editar</a>
             </tr>
             <?php endforeach; ?>
         </tbody>
