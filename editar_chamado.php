@@ -35,41 +35,44 @@ $chamado = $stmt->fetch(PDO::FETCH_ASSOC);
 <head>
     <meta charset="UTF-8">
     <title>Editar Chamado</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
 </head>
 
 <body>
-    <h1>Editar Chamado#<?= $chamado['id'] ?></h1>
-    <p><a href="index.php">
-            <- Voltar para a listagem</a>
-    </p>
+    <main class="container">
+        <h1>Editar Chamado#<?= $chamado['id'] ?></h1>
+        <p><a href="index.php">
+                <- Voltar para a listagem</a>
+        </p>
 
-    <form method="POST" action="editar_chamado.php">
-        <!--Campo invisível para enviar o ID junto no POST -->
-        <input type="hidden" name="id" value="<?= $chamado['id'] ?>">
-        <div>
-            <label for="titulo">Título do Problema:</label><br>
-            <input type="text" id="titulo" name="titulo" value="<?= htmlspecialchars($chamado['titulo']) ?>" required>
-        </div>
-        <br>
-        <div>
-            <label for="status">Status:</label><br>
-            <select id="status" name="status">
-                <option value="aberto" <?= $chamado['status'] === 'aberto' ?   'selected' : '' ?>>Aberto</option>
-                <option value="fechado" <?= $chamado['status'] === 'fechado' ? 'selected' : '' ?>>Fechado</option>
-            </select>
-        </div>
-        <br>
-        <div>
-            <label for="prioridade">Prioridade:</label><br>
-            <select id="prioridade" name="prioridade">
-                <option value="baixa" <?= $chamado['prioridade'] === 'baixa' ? 'selected' : '' ?>>Baixa</option>
-                <option value="media" <?= $chamado['prioridade'] === 'media' ? 'selected' : '' ?>>Média</option>
-                <option value="alta" <?= $chamado['prioridade'] === 'alta' ? 'selected' : '' ?>>Alta</option>
-            </select>
-        </div>
-        <br>
-        <button type="submit">Salvar Alterações</button>
-    </form>
+        <form method="POST" action="editar_chamado.php">
+            <!--Campo invisível para enviar o ID junto no POST -->
+            <input type="hidden" name="id" value="<?= $chamado['id'] ?>">
+            <div>
+                <label for="titulo">Título do Problema:</label><br>
+                <input type="text" id="titulo" name="titulo" value="<?= htmlspecialchars($chamado['titulo']) ?>" required>
+            </div>
+            <br>
+            <div>
+                <label for="status">Status:</label><br>
+                <select id="status" name="status">
+                    <option value="aberto" <?= $chamado['status'] === 'aberto' ?   'selected' : '' ?>>Aberto</option>
+                    <option value="fechado" <?= $chamado['status'] === 'fechado' ? 'selected' : '' ?>>Fechado</option>
+                </select>
+            </div>
+            <br>
+            <div>
+                <label for="prioridade">Prioridade:</label><br>
+                <select id="prioridade" name="prioridade">
+                    <option value="baixa" <?= $chamado['prioridade'] === 'baixa' ? 'selected' : '' ?>>Baixa</option>
+                    <option value="media" <?= $chamado['prioridade'] === 'media' ? 'selected' : '' ?>>Média</option>
+                    <option value="alta" <?= $chamado['prioridade'] === 'alta' ? 'selected' : '' ?>>Alta</option>
+                </select>
+            </div>
+            <br>
+            <button type="submit">Salvar Alterações</button>
+        </form>
+    </main>
 
 </body>
 
