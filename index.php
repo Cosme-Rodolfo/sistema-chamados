@@ -37,9 +37,11 @@ $chamados = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <td><?= $chamado['status'] ?></td>
                     <td><?= $chamado['prioridade'] ?></td>
                     <td><?= htmlspecialchars($chamado['usuario_nome']) ?></td>
-                    <td>
+                    <td> 
                         <a href="editar_chamado.php?id=<?= $chamado['id'] ?>">Editar</a>
-            </tr>
+                        <a href="excluir_chamado.php?id=<?= $chamado['id'] ?>" onclick="return confirm('Tem certeza que deseja excluir este chamado?');">Excluir</a>
+                    </td>
+                </tr>
             <?php endforeach; ?>
         </tbody>
     </table> 
