@@ -14,37 +14,40 @@ $chamados = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <head>
         <meta charset="UTF-8">
         <title>Sistema de Chamados</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
 </head>
 <body>
-    <h1>Chamados Registrados</h1>
-    <p><a href="novo_chamado.php">+ Abrir Novo Chamado</a></p>
-    <table border="1" cellpadding="8" cellspacing="0">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Título</th>
-                <th>Status</th>
-                <th>Prioridade</th>
-                <th>Solicitante</th>
-                <th>Ações</th>
-            </tr>
-        </thead> 
-        <tbody>
-            <?php foreach ($chamados as $chamado): ?>
+    <main class="container">
+        <h1>Chamados Registrados</h1>
+        <p><a href="novo_chamado.php">+ Abrir Novo Chamado</a></p>
+        <table cellpadding="8" cellspacing="0">
+            <thead>
                 <tr>
-                    <td><?= $chamado['id'] ?></td>
-                    <td><?= htmlspecialchars($chamado['titulo']) ?></td>
-                    <td><?= $chamado['status'] ?></td>
-                    <td><?= $chamado['prioridade'] ?></td>
-                    <td><?= htmlspecialchars($chamado['usuario_nome']) ?></td>
-                    <td> 
-                        <a href="editar_chamado.php?id=<?= $chamado['id'] ?>">Editar</a>
-                        <a href="excluir_chamado.php?id=<?= $chamado['id'] ?>" onclick="return confirm('Tem certeza que deseja excluir este chamado?');">Excluir</a>
-                    </td>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Status</th>
+                    <th>Prioridade</th>
+                    <th>Solicitante</th>
+                    <th>Ações</th>
                 </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table> 
+            </thead> 
+            <tbody>
+                <?php foreach ($chamados as $chamado): ?>
+                    <tr>
+                        <td><?= $chamado['id'] ?></td>
+                        <td><?= htmlspecialchars($chamado['titulo']) ?></td>
+                        <td><?= $chamado['status'] ?></td>
+                        <td><?= $chamado['prioridade'] ?></td>
+                        <td><?= htmlspecialchars($chamado['usuario_nome']) ?></td>
+                        <td> 
+                            <a href="editar_chamado.php?id=<?= $chamado['id'] ?>">Editar</a>
+                            <a href="excluir_chamado.php?id=<?= $chamado['id'] ?>" onclick="return confirm('Tem certeza que deseja excluir este chamado?');">Excluir</a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table> 
+    </main>
 </body>
 </html>
 
